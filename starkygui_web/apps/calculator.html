@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Starky Calculator</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0f17;
+        --panel: rgba(12, 18, 28, 0.88);
+        --accent: #00e5ff;
+        --muted: #7c8aa0;
+        --danger: #ff6b6b;
+      }
+      html, body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        background: radial-gradient(circle at 20% 20%, rgba(0,229,255,0.12), transparent 45%), var(--bg);
+        color: #dfe7f3;
+        display: grid;
+        place-items: center;
+        height: 100%;
+      }
+      .calc {
+        background: var(--panel);
+        border: 1px solid rgba(0,229,255,0.2);
+        border-radius: 16px;
+        padding: 18px;
+        width: min(360px, 90%);
+        max-width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .title {
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .screen {
+        background: rgba(4, 8, 14, 0.9);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 10px;
+        padding: 14px;
+        font-size: 24px;
+        text-align: right;
+        min-height: 38px;
+        margin-bottom: 14px;
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      button {
+        background: rgba(15, 24, 36, 0.9);
+        border: 1px solid rgba(0,229,255,0.12);
+        color: #dfe7f3;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      button.op { color: var(--accent); }
+      button.clear { color: var(--danger); }
+      button.equal {
+        grid-column: span 2;
+        background: rgba(0,229,255,0.15);
+        border-color: rgba(0,229,255,0.4);
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calc">
+      <div class="title">Starky Calculator</div>
+      <div class="screen" id="screen">0</div>
+      <div class="keys">
+        <button class="clear" data-k="C">C</button>
+        <button data-k="(">(</button>
+        <button data-k=")">)</button>
+        <button class="op" data-k="/">/</button>
+        <button data-k="7">7</button>
+        <button data-k="8">8</button>
+        <button data-k="9">9</button>
+        <button class="op" data-k="*">*</button>
+        <button data-k="4">4</button>
+        <button data-k="5">5</button>
+        <button data-k="6">6</button>
+        <button class="op" data-k="-">-</button>
+        <button data-k="1">1</button>
+        <button data-k="2">2</button>
+        <button data-k="3">3</button>
+        <button class="op" data-k="+">+</button>
+        <button data-k="0">0</button>
+        <button data-k=".">.</button>
+        <button class="equal" data-k="=">=</button>
+      </div>
+    </div>
+    <script>
+      const screen = document.getElementById('screen');
+      let expr = '';
+      function render() {
+        screen.textContent = expr || '0';
+      }
+      function safeEval(text) {
+        try {
+          const result = Function(`"use strict"; return (${text})`)();
+          if (Number.isFinite(result)) return result;
+          return 'Err';
+        } catch {
+          return 'Err';
+        }
+      }
+      document.querySelectorAll('button[data-k]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-k');
+          if (k === 'C') { expr = ''; render(); return; }
+          if (k === '=') {
+            const out = safeEval(expr);
+            expr = String(out);
+            render();
+            return;
+          }
+          expr += k;
+          render();
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "starky_backup",
+  "name": "Starky Backup",
+  "version": "0.1.0",
+  "description": "Backup controls for Starky.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["backup"],
+  "permissions": ["filesystem"]
+}

@@ -1,0 +1,31 @@
+.starky-uicontrol {
+  display: grid;
+  gap: 8px;
+}
+.starky-uicontrol .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.starky-uicontrol input {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  background: rgba(6, 10, 18, 0.85);
+  color: inherit;
+}
+.starky-uicontrol select {
+  flex: 1;
+  min-width: 160px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  background: rgba(6, 10, 18, 0.85);
+  color: inherit;
+}
+.starky-uicontrol .status {
+  color: rgba(194, 209, 227, 0.7);
+  font-size: 12px;
+}

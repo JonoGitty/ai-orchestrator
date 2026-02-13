@@ -1,0 +1,227 @@
+.starky-help {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 12px;
+  color: #e8f3ff;
+}
+
+.starky-help .sh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.starky-help .sh-titlewrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.starky-help .sh-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.starky-help .sh-subtitle {
+  font-size: 0.78rem;
+  color: rgba(170, 210, 230, 0.85);
+}
+
+.starky-help .sh-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.starky-help .sh-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(320px, 1.2fr);
+  grid-auto-rows: minmax(180px, auto);
+  gap: 12px;
+}
+
+.starky-help .sh-card {
+  border-radius: 14px;
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  background: linear-gradient(180deg, rgba(8, 14, 24, 0.94), rgba(5, 9, 16, 0.96));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.starky-help .sh-docs {
+  grid-row: span 2;
+  overflow: hidden;
+}
+
+.starky-help .sh-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.starky-help .sh-doc-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  background: rgba(8, 16, 28, 0.75);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.starky-help .sh-tips {
+  border-top: 1px solid rgba(0, 229, 255, 0.14);
+  padding-top: 8px;
+  font-size: 0.82rem;
+  color: rgba(205, 235, 245, 0.95);
+}
+
+.starky-help .sh-tips ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.starky-help .sh-card-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(190, 235, 255, 0.9);
+}
+
+.starky-help .sh-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.starky-help .sh-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: rgba(190, 220, 235, 0.9);
+  flex: 1;
+  min-width: 180px;
+}
+
+.starky-help .sh-select,
+.starky-help .sh-textarea {
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  background: rgba(6, 12, 22, 0.85);
+  color: #e8f3ff;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.starky-help .sh-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.starky-help .sh-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: rgba(190, 220, 235, 0.95);
+  white-space: nowrap;
+}
+
+.starky-help .sh-btn {
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  padding: 7px 12px;
+  background: rgba(6, 14, 26, 0.85);
+  color: #dff7ff;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.starky-help .sh-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 229, 255, 0.55);
+}
+
+.starky-help .sh-btn.ghost {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.starky-help .sh-btn.primary {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.9), rgba(0, 119, 255, 0.92));
+  color: #00151b;
+  font-weight: 700;
+}
+
+.starky-help .sh-context {
+  flex: 1;
+  min-height: 80px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  background: rgba(4, 10, 18, 0.92);
+  padding: 10px;
+  font-size: 0.78rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: rgba(200, 240, 255, 0.95);
+}
+
+.starky-help .sh-snap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  background: rgba(4, 8, 14, 0.9);
+  max-height: 180px;
+}
+
+.starky-help .sh-snap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.starky-help .sh-status {
+  font-size: 0.8rem;
+  color: rgba(185, 225, 240, 0.95);
+}
+
+.starky-help .sh-compat-body {
+  font-size: 0.82rem;
+  color: rgba(205, 235, 245, 0.95);
+  overflow: auto;
+}
+
+.starky-help .sh-compat-body pre {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  background: rgba(6, 14, 26, 0.9);
+  overflow: auto;
+}
+
+@media (max-width: 1180px) {
+  .starky-help .sh-grid {
+    grid-template-columns: 1fr;
+  }
+  .starky-help .sh-docs {
+    grid-row: span 1;
+    max-height: 320px;
+  }
+}

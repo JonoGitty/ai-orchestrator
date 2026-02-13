@@ -1,0 +1,10 @@
+{
+  "id": "starky_uicontrol",
+  "name": "Starky UI Control",
+  "version": "0.1.0",
+  "description": "Starky-native UI control panel and status.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["uicontrol"],
+  "permissions": ["ui"]
+}

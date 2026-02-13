@@ -1,0 +1,9 @@
+{
+  "id": "starky_about",
+  "name": "About",
+  "version": "0.1.0",
+  "description": "StarkyGUI About animation.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["about"]
+}

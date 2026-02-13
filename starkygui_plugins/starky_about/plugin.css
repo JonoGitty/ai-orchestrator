@@ -1,0 +1,15 @@
+.starky-about {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #05070b;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.starky-about iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}

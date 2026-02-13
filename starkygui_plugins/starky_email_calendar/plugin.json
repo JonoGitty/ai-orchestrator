@@ -1,0 +1,10 @@
+{
+  "id": "starky_email_calendar",
+  "name": "Starky Mail & Calendar",
+  "version": "0.1.0",
+  "description": "Email and calendar setup inside Starky.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["mail"],
+  "permissions": ["email", "calendar"]
+}

@@ -1,0 +1,89 @@
+%% Architecture diagram for AI-Orchestrate + StarkyGUI
+flowchart LR
+  U[User]
+
+  subgraph GUI[StarkyGUI Web Shell]
+    QW[Qt WebEngine Host\n(starkygui_app/web_main.py)]
+    WEB[Workbench UI\n(starkygui_web)]
+    HOST[HostBridge (Qt WebChannel)]
+    QW --> WEB
+    WEB --> HOST
+  end
+
+  subgraph BRIDGE[Orchestrator Bridge]
+    OB[HTTP Server\norchestrator_bridge/server.py]
+  end
+
+  subgraph CLI[Orchestrator CLI]
+    ORCH[orchestrator.py]
+    HB[HummingbirdController]
+    SP[SparrowController]
+    TB[TaskBroker]
+    PLUG[Plugin Registry]
+  end
+
+  subgraph PLUGINS[Plugins]
+    SYS[system]
+    UI[uicontrol]
+    APPGEN[orchy_app_gen]
+    INSTALL[installai]
+    TOOLS[tools]
+    BACKUP[backup]
+    EMAIL[email_calendar]
+    STGUI[starkygui launcher]
+  end
+
+  subgraph NATIVE[Native App Host]
+    NAH[native_app_host.py]
+  end
+
+  subgraph CLOUD[Cloud LLM]
+    OAI[OpenAI API\n(cloud_agent)]
+  end
+
+  subgraph STATE[Persistent State]
+    CFG[~/.config/ai_orchestrator/config.json]
+    LOGS[runtime/command_log.jsonl\nruntime/starky_audit.jsonl]
+    RULES[runtime/learned_rules.json]
+    REG[runtime/starky_apps.json\nruntime/starkygui_native_apps.json]
+  end
+
+  U --> WEB
+  WEB -->|/v1/run| OB
+  WEB -->|approvals| OB
+  HOST -->|native app calls| NAH
+
+  OB -->|spawns| ORCH
+  ORCH --> HB
+  ORCH --> SP
+  HB --> TB
+  SP --> TB
+  TB --> PLUG
+  PLUG --> SYS
+  PLUG --> UI
+  PLUG --> APPGEN
+  PLUG --> INSTALL
+  PLUG --> TOOLS
+  PLUG --> BACKUP
+  PLUG --> EMAIL
+  PLUG --> STGUI
+
+  TB -->|intent translation| OAI
+
+  ORCH --> STATE
+  NAH --> STATE
+  UI --> STATE
+
+  subgraph VSC[VS Code Extension]
+    VSE[starkygui (VS Code)]
+  end
+  VSE -->|/v1/run| OB
+
+  subgraph OS[Host OS]
+    OSWIN[Windows APIs]\n  OSLINUX[Linux tools]\n  OSMAC[macOS commands]
+  end
+  SYS --> OSLINUX
+  UI --> OSWIN
+  UI --> OSLINUX
+  UI --> OSMAC
+  NAH --> OSWIN

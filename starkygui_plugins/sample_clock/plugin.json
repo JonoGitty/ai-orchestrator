@@ -1,0 +1,10 @@
+{
+  "id": "sample_clock",
+  "name": "Sample Clock",
+  "version": "0.1.0",
+  "description": "Adds a simple clock panel to StarkyGUI.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["clock"],
+  "permissions": ["ui"]
+}

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarkyGUI</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">StarkyGUI</div>
+        <div class="slogan">powered by AI Orchestrate — the ultimate AI integrated computer controller</div>
+      </div>
+      <div class="mission">
+        <div class="mission-search">
+          <input id="missionInput" placeholder="What would you like me to do?" />
+          <div id="smartSearch" class="smart-search hidden"></div>
+        </div>
+        <button id="runBtn" class="primary">Run</button>
+      </div>
+      <div class="topbar-adaptive">
+        <div id="adaptiveBar" class="adaptive-bar hidden" aria-live="polite">
+          <div class="adaptive-pill">
+            <div class="adaptive-left">
+              <div id="adaptiveIcon" class="adaptive-icon">●</div>
+              <div class="adaptive-text">
+                <div id="adaptiveTitle" class="adaptive-title">Now playing</div>
+                <div id="adaptiveSubtitle" class="adaptive-subtitle">—</div>
+                <div id="adaptiveProgress" class="adaptive-progress hidden">
+                  <div class="adaptive-progress-bar">
+                    <div id="adaptiveProgressFill" class="adaptive-progress-fill"></div>
+                  </div>
+                  <div class="adaptive-progress-time">
+                    <span id="adaptiveProgressCurrent">0:00</span>
+                    <span id="adaptiveProgressDuration">0:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="adaptiveControls" class="adaptive-controls"></div>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="appsBtn">Apps</button>
+        <button id="panelsBtn">Panels</button>
+        <button id="helpBtn">Help</button>
+        <button id="fullscreenBtn" title="Toggle fullscreen (F11)" aria-pressed="false">Full</button>
+        <div id="statusPill" class="pill" role="button" tabindex="0" aria-expanded="false">Ready</div>
+        <div id="statusPopover" class="status-popover hidden" role="dialog" aria-live="polite">
+          <div class="status-popover-header">
+            <div>
+              <div class="status-title">Status</div>
+              <div id="statusMeta" class="status-meta">Bridge: - | Run: -</div>
+            </div>
+            <div class="status-actions">
+              <button id="statusCopy">Copy</button>
+              <button id="statusClear">Clear</button>
+              <button id="statusClose">Close</button>
+            </div>
+          </div>
+          <div id="statusLog" class="status-log"></div>
+        </div>
+        <div id="appsMenu" class="menu apps-menu hidden">
+          <div class="apps-menu-header">
+            <input id="appsMenuSearch" placeholder="Search apps" />
+            <button id="appsMenuDetach">Open window</button>
+          </div>
+          <div id="appsMenuStatus" class="muted">No apps yet.</div>
+          <div id="appsMenuList" class="list"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="statusStrip" class="status hidden">
+      <div>Bridge: <span id="bridgeLabel">—</span></div>
+      <div>Run: <span id="runLabel">—</span></div>
+    </div>
+
+    <main id="canvas" class="canvas">
+      <div id="uiGridOverlay" class="ui-grid hidden"></div>
+      <div id="nativeZonesOverlay" class="native-zones hidden"></div>
+    </main>
+
+    <div id="panelsMenu" class="menu hidden">
+      <button data-panel="run">Run view</button>
+      <button data-panel="runs">Runs</button>
+      <button data-panel="approvals">Approvals</button>
+      <button data-panel="audit">Audit</button>
+      <button data-panel="starky">Starky</button>
+      <button data-panel="hummingbird">Sparrow</button>
+      <button data-panel="plugins">Plugins</button>
+      <button data-panel="help">Help</button>
+      <button data-panel="projects">Projects</button>
+      <button data-panel="apps">Apps</button>
+      <button data-panel="nativeapps">Native Apps</button>
+      <button data-panel="media">Media</button>
+      <button data-panel="web">Web</button>
+      <button data-panel="workspace">Workspace</button>
+      <button data-panel="about">About</button>
+      <div class="divider"></div>
+      <button data-arrange="auto">Arrange: Auto</button>
+      <button data-arrange="side">Arrange: Side by side</button>
+      <button data-arrange="stack">Arrange: Stack</button>
+      <button data-arrange="grid">Arrange: Grid</button>
+    </div>
+    <div id="appsContextMenu" class="context-menu hidden" role="menu"></div>
+  </div>
+
+  <div id="screensaver" class="screensaver hidden" aria-hidden="true">
+    <div class="screensaver-frame">
+      <iframe id="screensaverFrame" title="StarkyGUI Screensaver" src="/starkyplugins/starky_about/about.html"></iframe>
+    </div>
+    <div class="screensaver-hint">Move mouse or press any key to return</div>
+  </div>
+
+  <div id="approvalOverlay" class="overlay hidden">
+    <div class="approval-card">
+      <div class="approval-title">Action approval required</div>
+      <div id="approvalCmd">Command: —</div>
+      <div id="approvalCwd">CWD: —</div>
+      <div id="approvalRisk">Risk: —</div>
+      <div class="approval-actions">
+        <button id="approveOnce">Allow once</button>
+        <button id="approveSession">Allow for session</button>
+        <button id="approveAlways">Always allow</button>
+        <button id="approveDeny">Deny</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="workbenchOverlay" class="workbench-overlay hidden" aria-hidden="true">
+    <img id="workbenchOverlayImg" alt="" />
+    <div class="workbench-overlay-fx"></div>
+  </div>
+
+  <template id="panelTemplate">
+    <section class="panel">
+      <div class="panel-titlebar">
+        <div class="panel-title"></div>
+        <button class="panel-close">×</button>
+      </div>
+      <div class="panel-body"></div>
+      <div class="panel-resize"></div>
+    </section>
+  </template>
+
+  <template id="runPanelTemplate">
+    <div class="panel-inner">
+      <div class="section">
+        <div class="section-title">Prompt</div>
+        <div id="promptDisplay" class="prompt-box"></div>
+      </div>
+      <div class="section run-meta">
+        <div class="section-title">Elapsed</div>
+        <div id="runTimer" class="timer">00:00</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Status</div>
+        <div id="pipeline" class="chips"></div>
+      </div>
+      <div class="section">
+        <div class="section-title">Plan</div>
+        <div id="planList" class="plan-list muted">No plan yet.</div>
+      </div>
+      <div class="tabs">
+        <button data-tab="outputs" class="active">Outputs</button>
+        <button data-tab="console">Console</button>
+      </div>
+      <div class="tab-content">
+        <pre id="outputs"></pre>
+        <pre id="console" class="hidden"></pre>
+      </div>
+    </div>
+  </template>
+
+  <template id="runsPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Runs</div>
+      <input id="runFilter" placeholder="Filter by id/status" />
+      <select id="runStatus">
+        <option>All</option>
+        <option>running</option>
+        <option>success</option>
+        <option>failed</option>
+      </select>
+      <div id="runList" class="list"></div>
+    </div>
+  </template>
+
+  <template id="approvalsPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Approval Allowlist</div>
+      <div class="controls">
+        <button id="approvalsRefresh">Refresh</button>
+        <button id="approvalsClear">Clear All</button>
+        <label class="toggle"><input id="approvalsAuto" type="checkbox" /> Auto-approve</label>
+      </div>
+      <div id="approvalsList" class="list"></div>
+      <div class="muted">Session allowlist is not persisted and clears on restart.</div>
+    </div>
+  </template>
+
+  <template id="auditPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Audit Trail</div>
+      <div class="controls">
+        <input id="auditFilter" placeholder="Filter by run id, action, or text" />
+        <button id="auditRefresh">Refresh</button>
+        <button id="auditCopy">Copy</button>
+      </div>
+      <div id="auditStatus" class="muted">No audit logs loaded.</div>
+      <div id="auditList" class="list"></div>
+    </div>
+  </template>
+
+  <template id="starkyPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Starky Desktop Status</div>
+      <div class="controls">
+        <button id="starkyRefresh">Refresh</button>
+      </div>
+      <div id="starkyStatus" class="muted">No runs yet.</div>
+      <div id="starkyRuns" class="list"></div>
+      <div class="section-title">Display</div>
+      <div class="controls">
+        <label class="toggle"><input id="displaySpan" type="checkbox" /> Span all monitors</label>
+        <select id="displayScreen"></select>
+        <button id="displayDetect">Detect</button>
+        <button id="displayApply">Apply</button>
+      </div>
+      <div id="displayStatus" class="muted">Display: single monitor (default).</div>
+
+      <div class="section-title">Startup</div>
+      <div class="controls">
+        <label class="toggle"><input id="startFullscreen" type="checkbox" /> Start fullscreen</label>
+        <label class="toggle"><input id="clearCacheOnLaunch" type="checkbox" /> Clear cache on launch</label>
+        <button id="startupSave">Save</button>
+      </div>
+      <div id="startupStatus" class="muted">Startup options not saved.</div>
+      <div class="muted" id="guiBuildLabel"></div>
+    </div>
+  </template>
+
+  <template id="hummingbirdPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Sparrow Status</div>
+      <div class="controls">
+        <button id="hbRefresh">Refresh</button>
+      </div>
+      <div id="hbStatus" class="muted">No status yet.</div>
+      <div id="hbSettings" class="list"></div>
+      <div class="section-title">Run view</div>
+      <div class="controls">
+        <button id="runViewToggle">Run view: auto</button>
+      </div>
+      <div class="section-title">Screen saver</div>
+      <div class="controls">
+        <label class="toggle"><input id="screensaverEnabled" type="checkbox" /> Enable</label>
+        <input id="screensaverMinutes" type="number" min="1" max="120" step="1" placeholder="Idle minutes" />
+      </div>
+      <div id="screensaverStatus" class="muted">Idle: 5 min</div>
+      <div class="section-title">Sparrow Trainer</div>
+      <div class="controls">
+        <button id="sparrowTrainerToggle">Dev trainer: off</button>
+      </div>
+      <div id="sparrowTrainerStatus" class="muted">Trainer off.</div>
+      <div id="sparrowTrainerReview" class="list hidden">
+        <div id="sparrowTrainerPrompt" class="list-item"></div>
+        <div id="sparrowTrainerActions" class="list"></div>
+      </div>
+      <div id="sparrowTrainerDecision" class="controls hidden">
+        <button id="sparrowTrainerYes">All good</button>
+        <button id="sparrowTrainerNo">Needs fix</button>
+      </div>
+      <div id="sparrowTrainerFix" class="controls hidden">
+        <input id="sparrowTrainerCommands" placeholder="/sparrow ...; /sparrow ..." />
+        <button id="sparrowTrainerSave">Save rule</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="appsPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Embedded Apps</div>
+      <div class="controls">
+        <input id="appsSearch" placeholder="Search apps" />
+        <button id="appsRefresh">Refresh</button>
+      </div>
+      <div id="appsStatus" class="muted">No apps yet.</div>
+      <div id="appsList" class="list"></div>
+    </div>
+  </template>
+
+  <template id="nativeAppsPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Native Apps</div>
+      <div class="controls">
+        <input id="nativeAppPath" placeholder="Full path or command (e.g. C:\\Program Files\\Spotify\\Spotify.exe)" />
+        <input id="nativeAppArgs" placeholder="Args (optional, JSON array or space-separated)" />
+        <input id="nativeAppName" placeholder="Name (optional)" />
+        <button id="nativeAppLaunch">Launch</button>
+        <button id="nativeAppRefresh">Refresh</button>
+      </div>
+      <div class="controls native-find-controls">
+        <input id="nativeAppSearch" placeholder="Find installed apps (e.g. Excel, Spotify, Word)" />
+        <button id="nativeAppFind">Find</button>
+        <button id="nativeAppAddOnly">Add to list</button>
+      </div>
+      <div id="nativeAppCandidatesStatus" class="muted hidden"></div>
+      <div id="nativeAppCandidates" class="list native-candidates hidden"></div>
+      <div id="nativeAppsStatus" class="muted">No native apps yet.</div>
+      <div id="nativeAppsList" class="list"></div>
+    </div>
+  </template>
+
+  <template id="nativeAppPanelTemplate">
+    <div class="panel-inner native-panel">
+      <div class="section-title">Native App</div>
+      <div class="controls">
+        <button id="nativePanelOpen">Open / Launch + Embed</button>
+        <button id="nativeFocus">Focus</button>
+        <button id="nativeClose">Close</button>
+        <button id="nativeStatusRefresh">Refresh status</button>
+      </div>
+      <div class="native-mode">
+        <div id="nativeAppMode">Attach Mode: External</div>
+        <div id="nativeAppModeDesc" class="muted">Window is outside Starky until attached.</div>
+      </div>
+      <div id="nativeAppStatus" class="muted">Ready.</div>
+      <div class="native-host"></div>
+    </div>
+  </template>
+
+  <template id="pluginsPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">StarkyPlugins</div>
+      <div class="controls">
+        <button id="pluginsRefresh">Refresh</button>
+        <button id="pluginsReload">Reload</button>
+      </div>
+      <div id="pluginsStatus" class="muted">No plugins loaded.</div>
+      <div id="pluginsList" class="list"></div>
+    </div>
+  </template>
+
+  <template id="appPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">App</div>
+      <div id="appInfo" class="muted"></div>
+      <div class="controls">
+        <button id="appOpen">Open in Starky</button>
+        <button id="appStop">Stop</button>
+      </div>
+      <div class="app-status muted">No app output yet.</div>
+      <div class="app-viewport">
+        <iframe class="app-frame" title="Starky App View" sandbox="allow-scripts allow-forms allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </template>
+
+  <template id="mediaPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Media Center</div>
+      <div class="media-toolbar">
+        <div class="media-actions">
+          <button id="mediaAdd">Add files</button>
+          <button id="mediaClear">Clear</button>
+          <button id="mediaSave">Save playlist</button>
+          <button id="mediaHostOpen">Open with system player</button>
+        </div>
+        <div class="media-tabs">
+          <button data-media-tab="all" class="active">Library</button>
+          <button data-media-tab="audio">Music</button>
+          <button data-media-tab="video">Video</button>
+          <button data-media-tab="image">Photos</button>
+          <button data-media-tab="pdf">Docs</button>
+        </div>
+      </div>
+      <input id="mediaFileInput" type="file" multiple accept="audio/*,video/*,image/*,application/pdf" class="hidden" />
+      <div class="media-body">
+        <aside class="media-sidebar">
+          <input id="mediaSearch" placeholder="Search library" />
+          <div id="mediaList" class="list"></div>
+        </aside>
+        <section class="media-view">
+          <div class="media-now">
+            <div class="media-art">
+              <img id="mediaArtImg" alt="" />
+            </div>
+            <div class="media-meta">
+              <div id="mediaTitle" class="media-title">Nothing playing</div>
+              <div id="mediaMeta" class="muted">Add files to get started.</div>
+              <div class="media-progress">
+                <div class="media-time">
+                  <span id="mediaTimeCurrent">0:00</span>
+                  <span id="mediaTimeDuration">0:00</span>
+                </div>
+                <input id="mediaSeek" type="range" min="0" max="1000" value="0" />
+              </div>
+              <div class="media-controls">
+                <button id="mediaPrev">Prev</button>
+                <button id="mediaPlay">Play</button>
+                <button id="mediaPause">Pause</button>
+                <button id="mediaNext">Next</button>
+                <button id="mediaShuffle">Shuffle</button>
+                <button id="mediaRepeat">Repeat</button>
+                <button id="mediaStop">Stop</button>
+              </div>
+            </div>
+        </div>
+          <div class="media-display">
+            <div id="mediaEmpty" class="muted">Select media to preview.</div>
+            <video id="mediaVideo" class="hidden"></video>
+            <audio id="mediaAudio" class="hidden"></audio>
+            <img id="mediaImage" class="hidden" alt="Media preview" />
+            <embed id="mediaPdf" class="hidden" type="application/pdf" />
+          </div>
+        </section>
+      </div>
+      <div id="mediaStatus" class="muted">No media loaded</div>
+    </div>
+  </template>
+
+  <template id="webPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Browser</div>
+      <div class="controls">
+        <input id="webUrl" placeholder="Search or paste URL" />
+        <button id="webGo">Go</button>
+      </div>
+      <div id="webEmbedNote" class="muted web-embed-note">
+        Workbench-only embed. If a page appears blank, it likely blocks iframes.
+      </div>
+      <iframe id="webFrame" title="StarkyGUI Browser" sandbox="allow-scripts allow-forms allow-same-origin" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </template>
+
+  <template id="projectsPanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Projects</div>
+      <div class="controls">
+        <button id="projectsRefresh">Refresh</button>
+      </div>
+      <div id="projectsStatus" class="muted">No projects loaded.</div>
+      <div class="section-title">Create</div>
+      <div class="controls">
+        <input id="projectsName" placeholder="Project name" />
+        <input id="projectsDesc" placeholder="Description (optional)" />
+        <button id="projectsCreate">Create</button>
+      </div>
+      <div class="section-title">Open</div>
+      <div class="controls">
+        <select id="projectsSelect"></select>
+        <button id="projectsOpen">Open</button>
+      </div>
+      <div id="projectsList" class="list"></div>
+      <div class="muted">Projects are stored under SAVED/projects/.</div>
+    </div>
+  </template>
+
+  <template id="workspacePanelTemplate">
+    <div class="panel-inner">
+      <div class="section-title">Workspace</div>
+      <div class="controls">
+        <input id="workspaceName" placeholder="Snapshot name (optional)" />
+        <button id="workspaceSave">Save snapshot</button>
+        <button id="workspaceRefresh">Refresh</button>
+      </div>
+      <div class="controls workspace-startup">
+        <label class="toggle">
+          <input id="workspaceRestoreOnLaunch" type="checkbox" />
+          Restore on launch
+        </label>
+        <div id="workspaceStartupLabel" class="muted">Startup: default</div>
+        <button id="workspaceClearStartup">Clear startup</button>
+      </div>
+      <div class="section-title">Workbenches</div>
+      <div class="controls">
+        <input id="workbenchName" placeholder="New workbench name (optional)" />
+        <button id="workbenchAdd">New workbench</button>
+        <button id="workbenchRename">Rename active</button>
+      </div>
+      <div id="workbenchList" class="list"></div>
+      <div class="section-title">Sessions</div>
+      <div class="controls">
+        <input id="workbenchSessionName" placeholder="Session name (optional)" />
+        <button id="workbenchSessionSave">Save session</button>
+      </div>
+      <div id="workbenchSessions" class="list"></div>
+      <div class="section-title">Snapshots</div>
+      <div id="workspaceSnapshots" class="list"></div>
+      <div class="section-title">Open panels</div>
+      <div id="workspaceList" class="list"></div>
+    </div>
+  </template>
+
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script src="window-manager.js"></script>
+  <script src="main.js?v=16"></script>
+</body>
+</html>

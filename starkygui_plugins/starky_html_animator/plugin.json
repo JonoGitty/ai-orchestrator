@@ -1,0 +1,10 @@
+{
+  "id": "starky_html_animator",
+  "name": "Starky HTML Animator",
+  "version": "0.1.0",
+  "description": "HTML Animator embedded as a StarkyGUI plugin with auto-install on first open.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["html-animator"],
+  "permissions": ["run"]
+}

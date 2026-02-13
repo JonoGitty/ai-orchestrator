@@ -1,0 +1,10 @@
+{
+  "id": "starky_logview",
+  "name": "Starky Logview",
+  "version": "0.1.0",
+  "description": "Full run log viewer with filters and copy.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["logview"],
+  "permissions": ["run"]
+}

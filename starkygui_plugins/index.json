@@ -1,0 +1,79 @@
+{
+  "plugins": [
+    {
+      "id": "sample_clock",
+      "name": "Sample Clock",
+      "path": "sample_clock"
+    },
+    {
+      "id": "starky_appgen",
+      "name": "StarkyAppGen",
+      "path": "starky_appgen"
+    },
+    {
+      "id": "starky_uicontrol",
+      "name": "Starky UI Control",
+      "path": "starky_uicontrol"
+    },
+    {
+      "id": "starky_browser",
+      "name": "Starky Browser",
+      "path": "starky_browser"
+    },
+    {
+      "id": "starky_tools",
+      "name": "Starky Tools",
+      "path": "starky_tools"
+    },
+    {
+      "id": "starky_install",
+      "name": "Starky Installer",
+      "path": "starky_install"
+    },
+    {
+      "id": "starky_email_calendar",
+      "name": "Starky Mail & Calendar",
+      "path": "starky_email_calendar"
+    },
+    {
+      "id": "starky_system",
+      "name": "Starky System",
+      "path": "starky_system"
+    },
+    {
+      "id": "starky_backup",
+      "name": "Starky Backup",
+      "path": "starky_backup"
+    },
+    {
+      "id": "starky_dashboard",
+      "name": "Starky Dashboard",
+      "path": "starky_dashboard"
+    },
+    {
+      "id": "starky_logview",
+      "name": "Starky Logview",
+      "path": "starky_logview"
+    },
+    {
+      "id": "starky_photoviewer",
+      "name": "Starky Photo Viewer",
+      "path": "starky_photoviewer"
+    },
+    {
+      "id": "starky_help",
+      "name": "Help",
+      "path": "starky_help"
+    },
+    {
+      "id": "starky_about",
+      "name": "About",
+      "path": "starky_about"
+    },
+    {
+      "id": "starky_html_animator",
+      "name": "Starky HTML Animator",
+      "path": "starky_html_animator"
+    }
+  ]
+}

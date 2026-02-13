@@ -1,0 +1,4 @@
+mss
+pyautogui
+pytesseract
+pillow

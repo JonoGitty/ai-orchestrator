@@ -1,0 +1,10 @@
+{
+  "id": "starky_help",
+  "name": "Help",
+  "version": "0.1.0",
+  "description": "Starky help center with in-context guidance for Sparrow.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["help"],
+  "permissions": ["run"]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "starkygui",
+  "displayName": "StarkyGUI",
+  "description": "Cinematic Jarvis/StarkOS control layer for AI Orchestrator",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onView:starkygui.dashboard",
+    "onCommand:starkygui.openDashboard"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "starkygui",
+          "title": "StarkyGUI",
+          "icon": "media/starky.svg"
+        }
+      ]
+    },
+    "views": {
+      "starkygui": [
+        {
+          "id": "starkygui.dashboard",
+          "name": "Dashboard"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "starkygui.openDashboard", "title": "StarkyGUI: Open Dashboard" },
+      { "command": "starkygui.runPrompt", "title": "StarkyGUI: Run Orchestrator Prompt" },
+      { "command": "starkygui.attachRun", "title": "StarkyGUI: Attach to Current Run" },
+      { "command": "starkygui.exportRunReport", "title": "StarkyGUI: Export Run Report" },
+      { "command": "starkygui.toggleApprovalMode", "title": "StarkyGUI: Toggle Approval Mode" },
+      { "command": "starkygui.simulatedRun", "title": "StarkyGUI: Simulated Run (debug)" }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "StarkyGUI",
+      "properties": {
+        "starkygui.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python executable to run the orchestration bridge"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,153 @@
+# ============================================================
+# AI Orchestrator — .gitignore for open-source release
+# ============================================================
+
+# ---------------------- Python ----------------------
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# ---------------------- Virtual envs ----------------------
+.venv/
+venv/
+ENV/
+env/
+
+# ---------------------- Runtime state ----------------------
+# These directories are user-generated at runtime and must
+# never be committed (they may contain secrets, databases,
+# node_modules, etc.)
+runtime/
+RUNNING/
+SAVED/
+BACKUP/
+starkygui_apps/
+
+# ---------------------- Secrets / credentials ----------------------
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*token*
+*secret*
+*openai*api*.txt
+*api_key*
+*apikey*
+**/apikey.txt
+credentials.*
+*.credential
+
+# ---------------------- Logs & debug output ----------------------
+*.log
+*.tmp
+debug_output.log
+
+# ---------------------- Artifacts ----------------------
+artifacts/
+
+# ---------------------- OS / editor ----------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------- Node / Electron ----------------------
+node_modules/
+dist/
+build/
+out/
+
+# ---------------------- Packed / bundled ----------------------
+*.tar.gz
+*.tgz
+*.zip
+
+# ---------------------- Git internals ----------------------
+# Previous broken init folder
+.git_tf/
+
+# ---------------------- Claude Code local settings ----------------------
+.claude/
+
+# ---------------------- Codex skills (dev-only) ----------------------
+codex_skills/
+
+# ---------------------- Bundled third-party data ----------------------
+public-apis/
+
+# ---------------------- Internal dev files ----------------------
+# Phase reports, debug scripts, scratch notes
+PHASE_1_*.md
+HIDDEN_BUG_FIX.md
+COORDINATE_CONTRACT_FINAL.md
+TODO.txt
+verify_phase1*.py
+test_coordinate_fix.py
+Dependencies\ script.txt
+LAUNCH\ COMMAND.txt
+delete-test.tmp
+context_log.py
+
+# ---------------------- Database files ----------------------
+*.sqlite
+*.sqlite3
+*.db
+
+# ---------------------- Internal docs (keep locally, don't publish) ----------------------
+docs/.xdp-*
+docs/HB\ VS\ SPARROW.png
+docs/FRENCH_DEFENSE_PLAN.md
+docs/github_private_repo_push_runbook.md
+docs/github_push_security_audit.md
+docs/elevator-pitch.md
+docs/demo_script.md
+docs/pitch_deck_outline.md
+docs/product_definition_one_pager.md
+docs/risk_register.md
+docs/system_truth_report.md
+docs/phase1_implementation_plan.md
+docs/STARKYGUI_AUDIT.md
+docs/STARKYGUI_LOG.md
+docs/STARKYGUI_MASTER_PROMPT.md
+docs/STARKYGUI_MASTER_PROMPT_PARITY.md
+docs/STARKYGUI_PLAN.md
+docs/STARKYGUI_WEB_MAPPING.md
+docs/starkygui_native_apps_workbench_plan.md
+docs/starky_app_host_plan.md
+docs/native_apps_stability_recovery_plan.md
+docs/native_apps_hybrid_mode_implementation_strategy.md
+docs/natural-language-translator.md
+docs/potential-command-runner.md
+docs/potential-terminal-ui.md
+docs/potential-voice-input.md
+docs/hummingbird_bridge_plan.md
+docs/plugin-builder/
+docs/plugins/
+docs/projects/
+docs/remote_discord_openclaw/
+
+# ---------------------- Stray desktop portal temp files ----------------------
+docs/.xdp-*
+*.goutputstream-*
+
+# ---------------------- Stray files ----------------------
+local_agent/THINGS\ TO\ DO
+local_agent/sound_cartoon.svg
+utils/ai_orchestrator.code-workspace
+
+# ---------------------- Config lock files ----------------------
+*.lock
+!requirements*.txt

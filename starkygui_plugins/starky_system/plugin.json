@@ -1,0 +1,10 @@
+{
+  "id": "starky_system",
+  "name": "Starky System",
+  "version": "0.1.0",
+  "description": "System info and quick controls.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["system"],
+  "permissions": ["system"]
+}

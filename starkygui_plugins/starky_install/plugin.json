@@ -1,0 +1,10 @@
+{
+  "id": "starky_install",
+  "name": "Starky Installer",
+  "version": "0.1.0",
+  "description": "Starky-native installer wrapper.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["installer"],
+  "permissions": ["install"]
+}

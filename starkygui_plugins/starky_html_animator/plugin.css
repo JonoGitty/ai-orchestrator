@@ -1,0 +1,63 @@
+.starky-html-animator {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 12px;
+  color: #e8f3ff;
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.starky-html-animator .sha-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.starky-html-animator .sha-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.starky-html-animator .sha-subtitle {
+  font-size: 0.75rem;
+  color: rgba(160, 190, 210, 0.8);
+}
+
+.starky-html-animator .sha-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.starky-html-animator .sha-actions button {
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  background: rgba(6, 12, 20, 0.8);
+  color: #d7f6ff;
+  border-radius: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.starky-html-animator .sha-actions button:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+}
+
+.starky-html-animator .sha-status {
+  font-size: 0.78rem;
+  color: rgba(160, 190, 210, 0.9);
+}
+
+.starky-html-animator .sha-frame {
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  background: rgba(4, 8, 14, 0.9);
+}
+
+.starky-html-animator .sha-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0b0f17;
+}

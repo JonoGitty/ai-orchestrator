@@ -1,0 +1,59 @@
+.starky-logview {
+  display: grid;
+  gap: 10px;
+}
+.logview-header {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.logview-filter {
+  flex: 1 1 180px;
+  min-width: 160px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(6, 10, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+.logview-runs {
+  min-width: 120px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(6, 10, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+.logview-follow {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.logview-status {
+  font-size: 12px;
+}
+.logview-list {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 6px;
+  max-height: 320px;
+  overflow: auto;
+  background: rgba(6, 10, 18, 0.75);
+  font-size: 12px;
+}
+.logview-row {
+  display: grid;
+  grid-template-columns: 70px 140px 1fr;
+  gap: 8px;
+  padding: 4px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.logview-row:last-child { border-bottom: none; }
+.logview-time { color: var(--muted); font-size: 11px; }
+.logview-meta { color: #c7d7ea; font-size: 11px; }
+.logview-message { word-break: break-word; }
+.logview-row.error .logview-message { color: #ffb3b3; }
+.logview-row.warn .logview-message { color: #ffd59b; }

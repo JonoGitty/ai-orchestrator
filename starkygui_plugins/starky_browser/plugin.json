@@ -1,0 +1,10 @@
+{
+  "id": "starky_browser",
+  "name": "Starky Browser",
+  "version": "0.1.0",
+  "description": "Quick access to the Starky browser panel.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["browser"],
+  "permissions": ["web"]
+}

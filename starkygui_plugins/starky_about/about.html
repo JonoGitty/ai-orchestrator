@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StarkyGui v1.0 Wordmark + AI Orchestrate Tagline</title>
+    <style>
+:root{--speed:1}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:grid;place-items:center;min-height:100vh;background:radial-gradient(1100px 700px at 25% 20%,rgba(47,107,255,.18),transparent 55%),radial-gradient(900px 600px at 75% 75%,rgba(255,122,24,.14),transparent 55%),#070b12;color:#eaf2ff;overflow:hidden}
+.scene{position:relative;width:min(980px,94vw);height:min(420px,72vh);display:grid;place-items:center}
+.logo-card{position:relative;width:min(980px,94vw);padding:22px 22px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(47,107,255,.22);box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.logo{width:100%;height:auto;display:block}
+
+/* Wordmark styling */
+.wm{fill:url(#gBlueOrange)}
+.wmGUI{fill:url(#gOrange)}
+
+.outline .ol{fill:none;stroke:rgba(234,242,255,.88);stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;animation:draw calc(2.1s * var(--speed)) cubic-bezier(.2,.8,.2,1) forwards}
+.outline .ol:nth-child(2){animation-delay:calc(.08s * var(--speed))}
+.outline .ol:nth-child(3){animation-delay:calc(.16s * var(--speed))}
+.outline .ol:nth-child(4){animation-delay:calc(.24s * var(--speed))}
+.outline .ol:nth-child(5){animation-delay:calc(.32s * var(--speed))}
+.outline .ol:nth-child(6){animation-delay:calc(.40s * var(--speed))}
+.outline .ol:nth-child(7){animation-delay:calc(.52s * var(--speed))}
+.outline g .ol:nth-child(1){animation-delay:calc(.62s * var(--speed))}
+.outline g .ol:nth-child(2){animation-delay:calc(.70s * var(--speed))}
+.outline g .ol:nth-child(3){animation-delay:calc(.78s * var(--speed))}
+
+.draw{opacity:0;animation:fillIn calc(1.05s * var(--speed)) ease forwards;animation-delay:calc(1.0s * var(--speed))}
+
+/* Shine sweep */
+.shine{animation:shine calc(3.8s * var(--speed)) ease-in-out infinite;opacity:.85}
+
+/* Tagline */
+.tagText{font-size:16px;letter-spacing:.01em;fill:rgba(234,242,255,.78)}
+.tagText .ai{fill:rgba(43,211,255,.95);font-weight:700}
+
+/* Badge */
+.badgeText{font-size:13px;letter-spacing:.12em;text-transform:uppercase;fill:rgba(234,242,255,.82)}
+
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillIn{to{opacity:1}}
+@keyframes shine{0%{transform:translateX(0) skewX(-18deg)}45%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(1400px) skewX(-18deg)}}
+
+@media (max-width:740px){
+  .logo-card{padding:16px 14px 14px;border-radius:18px}
+  .tagText{font-size:13px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .shine,.outline .ol,.draw{animation:none !important}
+  .outline .ol{stroke-dashoffset:0}
+  .draw{opacity:1}
+}
+    </style>
+  </head>
+  <body>
+<div class="scene" style="--speed: 1;">
+  <div class="logo-card" role="img" aria-label="StarkyGui v1.0 logo">
+    <svg class="logo" viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gBlueOrange" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2BD3FF"/>
+          <stop offset="0.55" stop-color="#2F6BFF"/>
+          <stop offset="1" stop-color="#FF8A2A"/>
+        </linearGradient>
+        <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#2BD3FF"/>
+          <stop offset="1" stop-color="#2F6BFF"/>
+        </linearGradient>
+        <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#FFB15A"/>
+          <stop offset="1" stop-color="#FF7A18"/>
+        </linearGradient>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="1.2"/>
+        </filter>
+        <mask id="shineMask">
+          <rect width="100%" height="100%" fill="black"/>
+          <rect class="shine" x="-260" y="0" width="220" height="320" fill="white" opacity="0.85" transform="skewX(-18)"/>
+        </mask>
+      </defs>
+
+      <!-- Wordmark (vector paths, single line) -->
+      <g class="word" transform="translate(64,92)">
+        <g class="draw" mask="url(#shineMask)">
+          <!-- STARKY -->
+          <path class="wm" d="M20 18c0-14 12-24 28-24h42c16 0 28 10 28 24v6H92v-4c0-6-5-10-12-10H52c-7 0-12 4-12 10v6c0 6 5 10 12 10h34c22 0 38 14 38 34v10c0 20-16 34-38 34H48c-22 0-38-14-38-34v-8h26v6c0 6 5 10 12 10h40c7 0 12-4 12-10V80c0-6-5-10-12-10H54C32 70 20 58 20 42Z"/>
+          <path class="wm" d="M150 0h110v22h-42v118h-26V22h-42Z"/>
+          <path class="wm" d="M300 140h-28l44-140h34l44 140h-28l-8-28h-52Zm14-50h38l-19-66Z"/>
+          <path class="wm" d="M460 0h74c26 0 44 16 44 40v14c0 18-9 31-24 37l28 49h-30l-24-44h-42v44h-26Zm26 22v52h46c12 0 20-8 20-20V42c0-12-8-20-20-20Z"/>
+          <path class="wm" d="M620 0h26v60l58-60h34l-64 66 70 74h-36l-62-66v66h-26Z"/>
+          <path class="wm" d="M760 0h30l34 62 34-62h30l-52 92v48h-26V92Z"/>
+
+          <!-- GUI moved to the right (single line) -->
+          <g transform="translate(900,0)">
+            <path class="wmGUI" d="M20 18c0-22 16-38 38-38h46c22 0 38 16 38 38v10h-26v-8c0-8-6-14-14-14H60c-8 0-14 6-14 14v64c0 8 6 14 14 14h42c8 0 14-6 14-14V66H86V44h82v40c0 22-16 38-38 38H58c-22 0-38-16-38-38Z"/>
+            <path class="wmGUI" d="M206-20h26v96c0 8 6 14 14 14h38c8 0 14-6 14-14v-96h26v98c0 22-16 38-38 38h-42c-22 0-38-16-38-38Z"/>
+            <path class="wmGUI" d="M368-20h26v136h-26Z"/>
+          </g>
+        </g>
+
+        <!-- Outline stroke for draw effect -->
+        <g class="outline">
+          <path class="ol" d="M20 18c0-14 12-24 28-24h42c16 0 28 10 28 24v6H92v-4c0-6-5-10-12-10H52c-7 0-12 4-12 10v6c0 6 5 10 12 10h34c22 0 38 14 38 34v10c0 20-16 34-38 34H48c-22 0-38-14-38-34v-8h26v6c0 6 5 10 12 10h40c7 0 12-4 12-10V80c0-6-5-10-12-10H54C32 70 20 58 20 42Z"/>
+          <path class="ol" d="M150 0h110v22h-42v118h-26V22h-42Z"/>
+          <path class="ol" d="M300 140h-28l44-140h34l44 140h-28l-8-28h-52Zm14-50h38l-19-66Z"/>
+          <path class="ol" d="M460 0h74c26 0 44 16 44 40v14c0 18-9 31-24 37l28 49h-30l-24-44h-42v44h-26Zm26 22v52h46c12 0 20-8 20-20V42c0-12-8-20-20-20Z"/>
+          <path class="ol" d="M620 0h26v60l58-60h34l-64 66 70 74h-36l-62-66v66h-26Z"/>
+          <path class="ol" d="M760 0h30l34 62 34-62h30l-52 92v48h-26V92Z"/>
+          <g transform="translate(900,0)">
+            <path class="ol" d="M20 18c0-22 16-38 38-38h46c22 0 38 16 38 38v10h-26v-8c0-8-6-14-14-14H60c-8 0-14 6-14 14v64c0 8 6 14 14 14h42c8 0 14-6 14-14V66H86V44h82v40c0 22-16 38-38 38H58c-22 0-38-16-38-38Z"/>
+            <path class="ol" d="M206-20h26v96c0 8 6 14 14 14h38c8 0 14-6 14-14v-96h26v98c0 22-16 38-38 38h-42c-22 0-38-16-38-38Z"/>
+            <path class="ol" d="M368-20h26v136h-26Z"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Tagline (fits, no neon UI label) -->
+      <g class="tagline" transform="translate(64,260)">
+        <text class="tagText" x="0" y="0">Powered by <tspan class="ai">AI Orchestrate</tspan> — the ultimate AI integrated computer controller</text>
+      </g>
+
+      <!-- v1.0 badge -->
+      <g class="badge" transform="translate(860,34)">
+        <rect x="0" y="0" width="76" height="30" rx="15" fill="rgba(255,255,255,0.06)" stroke="rgba(43,211,255,0.35)"/>
+        <text x="38" y="20" text-anchor="middle" class="badgeText">v1.0</text>
+      </g>
+
+      <!-- Subtle baseline bar -->
+      <g opacity="0.9" filter="url(#soft)">
+        <rect x="64" y="286" width="852" height="10" rx="5" fill="url(#gBlueOrange)" opacity="0.16"/>
+      </g>
+    </svg>
+  </div>
+</div>
+    <script>
+(() => {
+  const scene = document.querySelector('.scene');
+  const card = document.querySelector('.logo-card');
+  if (!scene || !card) return;
+
+  // Subtle parallax tilt
+  let raf = 0;
+  const onMove = (e) => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+    const y = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const rx = (-y * 5).toFixed(2);
+      const ry = (x * 8).toFixed(2);
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+  };
+
+  const reset = () => {
+    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+  };
+
+  scene.addEventListener('pointermove', onMove);
+  scene.addEventListener('pointerleave', reset);
+})();
+    </script>
+  </body>
+</html>

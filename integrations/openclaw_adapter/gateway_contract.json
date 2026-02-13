@@ -1,0 +1,31 @@
+{
+  "name": "starky_gateway",
+  "version": "0.1.0",
+  "tools": [
+    {
+      "name": "starky.run",
+      "description": "Start a Tool_Factory run via local bridge",
+      "input": {
+        "prompt": "string",
+        "origin": "string",
+        "actor": "object"
+      }
+    },
+    {
+      "name": "starky.events",
+      "description": "Poll run events by run_id",
+      "input": {
+        "run_id": "string",
+        "since": "integer"
+      }
+    },
+    {
+      "name": "starky.approve",
+      "description": "Resolve an approval request",
+      "input": {
+        "id": "string",
+        "allow": "boolean"
+      }
+    }
+  ]
+}

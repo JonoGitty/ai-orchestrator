@@ -1,0 +1,9 @@
+.starky-backup {
+  display: grid;
+  gap: 8px;
+}
+.starky-backup .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

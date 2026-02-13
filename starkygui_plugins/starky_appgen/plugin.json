@@ -1,0 +1,10 @@
+{
+  "id": "starky_appgen",
+  "name": "StarkyAppGen",
+  "version": "0.1.0",
+  "description": "Starky-native app generation and app library.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["appgen"],
+  "permissions": ["run"]
+}

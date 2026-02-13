@@ -1,0 +1,10 @@
+{
+  "id": "starky_photoviewer",
+  "name": "Starky Photo Viewer",
+  "version": "0.1.0",
+  "description": "Photos + PDF viewer for StarkyGUI.",
+  "entry": "plugin.js",
+  "style": "plugin.css",
+  "panels": ["photos"],
+  "permissions": ["ui"]
+}

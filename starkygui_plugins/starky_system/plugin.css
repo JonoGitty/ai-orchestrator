@@ -1,0 +1,9 @@
+.starky-system {
+  display: grid;
+  gap: 8px;
+}
+.starky-system .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
