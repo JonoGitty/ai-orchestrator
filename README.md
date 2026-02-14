@@ -4,6 +4,8 @@
 
 Say what you want built. The orchestrator generates it, runs it, and manages it — all from one place. No context-switching between chat, editor, terminal, and browser.
 
+> **My Journey:** Want the backstory? Read [JOURNEY.md](JOURNEY.md) — how this project evolved from a naive terminal experiment into a cross-platform AI workbench, and the lessons learned along the way.
+
 ---
 
 ## What It Does
